@@ -1,665 +1,613 @@
-
 <!DOCTYPE html>
-<html lang="id" class="h-full">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Termux & PC Installer Dashboard</title>
-    <!-- Tailwind CSS v3 (Stabil & Terpercaya untuk Custom Background & UI Mobile) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif']
-                    }
-                }
-            }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial Proot-Distro - Termux Premium Guide</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome untuk Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
         }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 4px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(99, 102, 241, 0.2);
-            border-radius: 999px;
-        }
-        /* Efek Glassmorphic murni untuk kontras tinggi di atas gambar background */
-        .glass-card {
-            background: rgba(15, 23, 42, 0.65) !important;
-            backdrop-filter: blur(12px) !important;
-            -webkit-backdrop-filter: blur(12px) !important;
-            border: 1px solid rgba(255, 255, 255, 0.08) !important;
-        }
-        .glass-nav {
-            background: rgba(8, 12, 30, 0.75) !important;
-            backdrop-filter: blur(16px) !important;
-            -webkit-backdrop-filter: blur(16px) !important;
-            border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-        }
-        .glass-header {
-            background: rgba(8, 12, 30, 0.6) !important;
-            backdrop-filter: blur(16px) !important;
-            -webkit-backdrop-filter: blur(16px) !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-        }
-    </style>
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Animasi background bergerak lambat di belakang */
+    @keyframes pulse-slow {
+      0%, 100% { transform: scale(1) translate(0px, 0px); }
+      33% { transform: scale(1.1) translate(30px, -50px); }
+      66% { transform: scale(0.95) translate(-20px, 20px); }
+    }
+    .animate-pulse-slow {
+      animation: pulse-slow 15s infinite ease-in-out;
+    }
+    .animate-pulse-slow-reverse {
+      animation: pulse-slow 18s infinite ease-in-out reverse;
+    }
+  </style>
 </head>
-<body class="h-full flex flex-col justify-between overflow-hidden bg-slate-950 text-slate-100 select-none relative">
+<body class="bg-[#0f111a] text-slate-100 font-sans min-h-screen relative overflow-x-hidden selection:bg-purple-500/30 selection:text-purple-200">
 
-    <!-- REAL BACKGROUND IMAGE (Catbox Link) -->
-    <div class="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat" style="background-image: url('https://files.catbox.moe/enoz89.jpg');"></div>
-    
-    <!-- Gelap transparan penyeimbang agar teks tetap terbaca tajam -->
-    <div class="absolute inset-0 -z-10 bg-slate-950/70"></div>
+  <!-- LOADING SCREEN / INTRO SOCIAL MEDIA -->
+  <div id="loading-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#0d0f17] transition-all duration-700 ease-in-out">
+    <!-- Background Blur Orbs inside loader -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute top-[20%] left-[20%] w-[60vw] h-[60vw] rounded-full bg-purple-600/10 blur-[100px] animate-pulse-slow"></div>
+    </div>
 
-    <!-- HEADER -->
-    <header class="shrink-0 px-4 py-4 glass-header flex items-center justify-between z-20">
-        <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
-                <i data-lucide="terminal" class="w-5 h-5"></i>
-            </div>
-            <div>
-                <h1 class="text-sm font-bold tracking-tight text-white leading-none">Installer Go</h1>
-                <p class="text-[10px] text-indigo-300 mt-1">Mobile Tool Dashboard</p>
-            </div>
+    <!-- Loader Glass Card -->
+    <div class="relative max-w-md w-[90%] p-8 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] text-center flex flex-col items-center">
+      <!-- Loading Spinner & Logo -->
+      <div id="loader-spinner" class="mb-6 relative flex items-center justify-center">
+        <div class="w-20 h-20 rounded-full border-4 border-t-purple-500 border-r-transparent border-b-transparent border-l-purple-500/10 animate-spin"></div>
+        <div class="absolute text-2xl text-purple-400">
+          <i class="fa-solid fa-terminal"></i>
         </div>
+      </div>
+
+      <!-- Welcome Title -->
+      <h3 class="text-xl font-extrabold text-white mb-2">Termux Proot-Distro</h3>
+      <p class="text-xs text-slate-400 mb-6 font-mono">Created by Nell</p>
+
+      <!-- Social Media Gate -->
+      <div id="social-gate" class="w-full space-y-4">
+        <p class="text-xs text-slate-300 leading-relaxed px-2">
+          Halo bro! Dukung gue dengan cara follow Instagram di bawah ini ya untuk langsung membuka halaman tutorial premium.
+        </p>
         
-        <!-- Status indicator -->
-        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-[9px] font-semibold uppercase tracking-wider text-emerald-400">Offline DB</span>
-        </div>
+        <a href="https://www.instagram.com/tianshirrr_?igsh=MXF1NjVuOWswdm95Zg==" target="_blank" onclick="allowEnter()" class="w-full py-3 px-4 bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 hover:from-pink-500 hover:to-indigo-500 rounded-xl font-bold text-sm text-white shadow-lg transition-all duration-300 flex items-center justify-center gap-2 hover:scale-[1.02]">
+          <i class="fa-brands fa-instagram text-lg"></i> Follow Instagram @tianshirrr_
+        </a>
+
+        <button id="btn-enter" onclick="exitLoader()" class="w-full py-3 px-4 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-purple-500/30 rounded-xl font-semibold text-xs text-slate-400 hover:text-white transition-all flex items-center justify-center gap-2">
+          <span>Masuk ke Tutorial</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Orbs (Efek Lampu Belakang) -->
+  <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+    <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-br from-indigo-600/20 to-purple-600/10 blur-[120px] animate-pulse-slow"></div>
+    <div class="absolute bottom-[20%] right-[-10%] w-[45vw] h-[45vw] rounded-full bg-gradient-to-tr from-cyan-500/20 to-emerald-500/10 blur-[130px] animate-pulse-slow-reverse"></div>
+    <div class="absolute top-[40%] left-[30%] w-[30vw] h-[30vw] rounded-full bg-gradient-to-r from-pink-500/10 to-violet-500/10 blur-[100px] animate-pulse-slow"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-4xl mx-auto px-4 py-8 sm:py-12 md:py-16">
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 ease-out flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 px-5 py-3 rounded-xl shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] text-sm font-medium">
+      <div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30">
+        <i class="fa-solid fa-check text-emerald-400"></i>
+      </div>
+      <span id="toast-msg">Perintah disalin ke papan klip!</span>
+    </div>
+
+    <!-- Header / Banner -->
+    <header class="text-center mb-12 sm:mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-xs font-semibold tracking-wider text-purple-300 uppercase mb-4">
+        <i class="fa-solid fa-terminal text-[10px]"></i> Termux Advanced Guide
+      </div>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-100 to-slate-400 mb-4 leading-tight">
+        Tutorial Penginstalan <br class="hidden sm:inline" />
+        <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-violet-400 to-indigo-400">Proot-Distro</span>
+      </h1>
+      <p class="text-slate-400 max-w-xl mx-auto text-sm sm:text-base">
+        Panduan langkah demi langkah memasang lingkungan Debian, Ubuntu, atau Kali Linux di dalam Termux lengkap dengan setup alat tempur pengembang.
+      </p>
     </header>
 
-    <!-- CONTAINER UTAMA (Scrollable Area) -->
-    <main class="flex-1 overflow-y-auto relative pb-24">
+    <!-- Glassmorphic Card Container -->
+    <main class="space-y-6">
 
-        <!-- ================= TAB 1: PROJECTS VIEW ================= -->
-        <section id="view-projects" class="p-4 space-y-4">
-            <div class="flex flex-col gap-1">
-                <h2 class="text-lg font-bold text-white">Daftar Project</h2>
-                <p class="text-xs text-slate-300">Pilih project di bawah untuk melihat cara penginstalannya.</p>
+      <!-- STEP 1 -->
+      <section class="group relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.05] border border-white/10 hover:border-white/20 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 shadow-[0_8px_32px_0_rgba(0,0,0,0.2)]">
+        <div class="absolute -top-3 left-6 px-3 py-1 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 text-xs font-bold uppercase tracking-wider text-white shadow-lg">
+          Langkah 1
+        </div>
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mt-2">
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center gap-2.5">
+              <span class="text-purple-400"><i class="fa-solid fa-arrows-rotate"></i></span> Update Termux
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">
+              Perbarui repository dan paket termux ke versi terbaru untuk menghindari konflik instalasi.
+            </p>
+          </div>
+        </div>
+        
+        <!-- Terminal Block -->
+        <div class="mt-4 relative rounded-xl bg-black/40 border border-white/5 p-4 font-mono text-xs sm:text-sm text-slate-300 overflow-hidden group-hover:border-purple-500/20 transition-colors">
+          <div class="flex items-center justify-between mb-2 pb-2 border-b border-white/5">
+            <span class="text-[11px] text-slate-500">Termux Terminal</span>
+            <button onclick="copyToClipboard('pkg update && pkg upgrade -y')" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5 text-xs">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+          <code class="block text-emerald-400 select-all">$ pkg update && pkg upgrade -y</code>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="group relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.05] border border-white/10 hover:border-white/20 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 shadow-[0_8px_32px_0_rgba(0,0,0,0.2)]">
+        <div class="absolute -top-3 left-6 px-3 py-1 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 text-xs font-bold uppercase tracking-wider text-white shadow-lg">
+          Langkah 2
+        </div>
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mt-2">
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center gap-2.5">
+              <span class="text-purple-400"><i class="fa-solid fa-box-open"></i></span> Install Proot-Distro
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">
+              Pasang tool manajemen Proot-Distro untuk mengelola berbagai distribusi linux di Termux.
+            </p>
+          </div>
+        </div>
+        
+        <!-- Terminal Block -->
+        <div class="mt-4 relative rounded-xl bg-black/40 border border-white/5 p-4 font-mono text-xs sm:text-sm text-slate-300 overflow-hidden group-hover:border-purple-500/20 transition-colors">
+          <div class="flex items-center justify-between mb-2 pb-2 border-b border-white/5">
+            <span class="text-[11px] text-slate-500">Termux Terminal</span>
+            <button onclick="copyToClipboard('pkg install proot-distro -y')" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5 text-xs">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+          <code class="block text-emerald-400 select-all">$ pkg install proot-distro -y</code>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="group relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.05] border border-white/10 hover:border-white/20 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 shadow-[0_8px_32px_0_rgba(0,0,0,0.2)]">
+        <div class="absolute -top-3 left-6 px-3 py-1 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 text-xs font-bold uppercase tracking-wider text-white shadow-lg">
+          Langkah 3
+        </div>
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mt-2">
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center gap-2.5">
+              <span class="text-purple-400"><i class="fa-solid fa-download"></i></span> Pasang Distro Pilihan
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">
+              Pilih dan install salah satu sistem operasi linux di bawah ini sesuai kebutuhan proyek Anda.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+          <!-- Debian Card -->
+          <div class="rounded-xl bg-white/[0.02] border border-white/5 p-4 flex flex-col justify-between hover:border-red-500/30 transition-all duration-300">
+            <div>
+              <div class="flex items-center gap-2 text-red-400 font-bold mb-1">
+                <i class="fa-brands fa-debian text-lg"></i> Debian
+              </div>
+              <p class="text-[11px] text-slate-400 leading-relaxed mb-4">Sangat stabil dan cocok untuk server.</p>
             </div>
+            <button onclick="copyToClipboard('proot-distro install debian')" class="w-full py-2 bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/30 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all flex items-center justify-center gap-2">
+              <i class="fa-regular fa-copy"></i> Copy Install Code
+            </button>
+          </div>
 
-            <!-- Search -->
-            <div class="relative">
-                <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                <input type="text" id="searchBar" oninput="renderProjectsList()" placeholder="Cari nama project..." class="w-full bg-slate-950/60 border border-white/10 focus:border-indigo-500 text-sm text-slate-200 pl-10 pr-4 py-3 rounded-xl outline-none transition-all placeholder:text-slate-500 backdrop-blur-md">
+          <!-- Ubuntu Card -->
+          <div class="rounded-xl bg-white/[0.02] border border-white/5 p-4 flex flex-col justify-between hover:border-orange-500/30 transition-all duration-300">
+            <div>
+              <div class="flex items-center gap-2 text-orange-400 font-bold mb-1">
+                <i class="fa-brands fa-ubuntu text-lg"></i> Ubuntu
+              </div>
+              <p class="text-[11px] text-slate-400 leading-relaxed mb-4">Populer dan memiliki dukungan komunitas luas.</p>
             </div>
+            <button onclick="copyToClipboard('proot-distro install ubuntu')" class="w-full py-2 bg-white/5 hover:bg-orange-500/20 border border-white/10 hover:border-orange-500/30 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all flex items-center justify-center gap-2">
+              <i class="fa-regular fa-copy"></i> Copy Install Code
+            </button>
+          </div>
 
-            <!-- Project Grid / List -->
-            <div id="projectListContainer" class="space-y-2.5">
-                <!-- Dinamis dari JavaScript -->
+          <!-- Kali Linux Card -->
+          <div class="rounded-xl bg-white/[0.02] border border-white/5 p-4 flex flex-col justify-between hover:border-cyan-500/30 transition-all duration-300">
+            <div>
+              <div class="flex items-center gap-2 text-cyan-400 font-bold mb-1">
+                <i class="fa-solid fa-dragon text-base"></i> Kali Linux
+              </div>
+              <p class="text-[11px] text-slate-400 leading-relaxed mb-4">Kaya akan pre-installed pentesting tool.</p>
             </div>
-        </section>
+            <button onclick="copyToClipboard('proot-distro install kali-rolling')" class="w-full py-2 bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-500/30 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all flex items-center justify-center gap-2">
+              <i class="fa-regular fa-copy"></i> Copy Install Code
+            </button>
+          </div>
+        </div>
+      </section>
 
-        <!-- ================= TAB 2: INSTALL STEPS (COMMANDS) ================= -->
-        <section id="view-commands" class="p-4 space-y-4 hidden">
-            <!-- Active Project Banner -->
-            <div class="flex items-center justify-between glass-card p-4 rounded-xl">
-                <div class="truncate pr-2">
-                    <span class="text-[10px] font-bold tracking-widest text-indigo-400 uppercase">Project Terpilih</span>
-                    <h3 id="activeProjectTitle" class="text-base font-bold text-white truncate mt-0.5">Silakan Pilih Project</h3>
+      <!-- STEP 4 -->
+      <section class="group relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.05] border border-white/10 hover:border-white/20 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 shadow-[0_8px_32px_0_rgba(0,0,0,0.2)]">
+        <div class="absolute -top-3 left-6 px-3 py-1 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 text-xs font-bold uppercase tracking-wider text-white shadow-lg">
+          Langkah 4
+        </div>
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mt-2">
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center gap-2.5">
+              <span class="text-purple-400"><i class="fa-solid fa-right-to-bracket"></i></span> Login ke Distro
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">
+              Masuk ke lingkungan distribusi yang telah terinstal. Contoh di bawah menggunakan Kali Linux (kali-rolling).
+            </p>
+          </div>
+        </div>
+        
+        <!-- Terminal Block -->
+        <div class="mt-4 relative rounded-xl bg-black/40 border border-white/5 p-4 font-mono text-xs sm:text-sm text-slate-300 overflow-hidden group-hover:border-purple-500/20 transition-colors">
+          <div class="flex items-center justify-between mb-2 pb-2 border-b border-white/5">
+            <span class="text-[11px] text-slate-500">Termux Terminal</span>
+            <button onclick="copyToClipboard('proot-distro login kali-rolling')" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5 text-xs">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+          <code class="block text-emerald-400 select-all">$ proot-distro login kali-rolling</code>
+        </div>
+      </section>
+
+      <!-- STEP 5 -->
+      <section class="group relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.05] border border-white/10 hover:border-white/20 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 shadow-[0_8px_32px_0_rgba(0,0,0,0.2)]">
+        <div class="absolute -top-3 left-6 px-3 py-1 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 text-xs font-bold uppercase tracking-wider text-white shadow-lg">
+          Langkah 5
+        </div>
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mt-2">
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center gap-2.5">
+              <span class="text-purple-400"><i class="fa-solid fa-sync"></i></span> Update OS Dalam Distro
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">
+              Setelah sukses masuk distro, lakukan update repository di internal sistem linux baru Anda.
+            </p>
+          </div>
+        </div>
+        
+        <!-- Terminal Block -->
+        <div class="mt-4 relative rounded-xl bg-black/40 border border-white/5 p-4 font-mono text-xs sm:text-sm text-slate-300 overflow-hidden group-hover:border-purple-500/20 transition-colors">
+          <div class="flex items-center justify-between mb-2 pb-2 border-b border-white/5">
+            <span class="text-[11px] text-slate-500">Root CLI inside Distro</span>
+            <button onclick="copyToClipboard('apt update && apt upgrade -y')" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5 text-xs">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+          <code class="block text-cyan-400 select-all"># apt update && apt upgrade -y</code>
+        </div>
+      </section>
+
+      <!-- STEP 6 -->
+      <section class="group relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.05] border border-white/10 hover:border-white/20 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 shadow-[0_8px_32px_0_rgba(0,0,0,0.2)]">
+        <div class="absolute -top-3 left-6 px-3 py-1 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 text-xs font-bold uppercase tracking-wider text-white shadow-lg">
+          Langkah 6
+        </div>
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mt-2">
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center gap-2.5">
+              <span class="text-purple-400"><i class="fa-solid fa-screwdrivers-all"></i></span> Install Alat Tempur Inti
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">
+              Pasang kumpulan dependency vital seperti Curl, Python, PIP, OpenSSL, Compiler C/C++ (build-essential), dll.
+            </p>
+          </div>
+        </div>
+        
+        <!-- Terminal Block -->
+        <div class="mt-4 relative rounded-xl bg-black/40 border border-white/5 p-4 font-mono text-xs sm:text-sm text-slate-300 overflow-hidden group-hover:border-purple-500/20 transition-colors">
+          <div class="flex items-center justify-between mb-2 pb-2 border-b border-white/5">
+            <span class="text-[11px] text-slate-500">Root CLI inside Distro</span>
+            <button onclick="copyToClipboard('apt install curl build-essential libssl-dev pkg-config python3 python3-pip python3-venv -y')" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5 text-xs">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+          <code class="block text-cyan-400 select-all"># apt install curl build-essential libssl-dev pkg-config python3 python3-pip python3-venv -y</code>
+        </div>
+      </section>
+
+      <!-- STEP 7 -->
+      <section class="group relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.05] border border-white/10 hover:border-white/20 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 shadow-[0_8px_32px_0_rgba(0,0,0,0.2)]">
+        <div class="absolute -top-3 left-6 px-3 py-1 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 text-xs font-bold uppercase tracking-wider text-white shadow-lg">
+          Langkah 7
+        </div>
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mt-2">
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center gap-2.5">
+              <span class="text-purple-400"><i class="fa-brands fa-rust"></i></span> Install Rust Language (Opsional)
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">
+              Pasang toolchain compiler Rust langsung dari official rustup installer.
+            </p>
+          </div>
+        </div>
+        
+        <!-- Terminal Block -->
+        <div class="mt-4 relative rounded-xl bg-black/40 border border-white/5 p-4 font-mono text-xs sm:text-sm text-slate-300 overflow-hidden group-hover:border-purple-500/20 transition-colors space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-1 pb-1">
+              <span class="text-[10px] text-slate-500">Download & Install Rustup</span>
+              <button onclick="copyToClipboard('curl --proto \'=https\' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y')" class="text-slate-400 hover:text-white transition-colors text-xs">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+            <code class="block text-cyan-400 select-all"># curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y</code>
+          </div>
+
+          <div class="pt-2 border-t border-white/5">
+            <div class="flex items-center justify-between mb-1 pb-1">
+              <span class="text-[10px] text-slate-500">Muat Ulang Environment</span>
+              <button onclick="copyToClipboard('source \x22$HOME/.cargo/env\x22')" class="text-slate-400 hover:text-white transition-colors text-xs">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+            <code class="block text-cyan-400 select-all"># source "$HOME/.cargo/env"</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 8 -->
+      <section class="group relative rounded-2xl bg-white/[0.03] hover:bg-white/[0.05] border border-white/10 hover:border-white/20 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 shadow-[0_8px_32px_0_rgba(0,0,0,0.2)]">
+        <div class="absolute -top-3 left-6 px-3 py-1 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 text-xs font-bold uppercase tracking-wider text-white shadow-lg">
+          Langkah 8
+        </div>
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mt-2">
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center gap-2.5">
+              <span class="text-purple-400"><i class="fa-brands fa-node-js"></i></span> Install NodeJS & Verifikasi Versi
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">
+              Instalasi runtime JavaScript (NodeJS & NPM) beserta cara melakukan pengecekan versinya.
+            </p>
+          </div>
+        </div>
+        
+        <!-- Terminal Block -->
+        <div class="mt-4 relative rounded-xl bg-black/40 border border-white/5 p-4 font-mono text-xs sm:text-sm text-slate-300 overflow-hidden group-hover:border-purple-500/20 transition-colors space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] text-slate-500">Pasang Node & NPM</span>
+              <button onclick="copyToClipboard('apt install nodejs npm -y')" class="text-slate-400 hover:text-white transition-colors text-xs">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+            <code class="block text-cyan-400 select-all"># apt install nodejs npm -y</code>
+          </div>
+
+          <div class="pt-2 border-t border-white/5">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] text-slate-500">Verifikasi Versi Seluruh Compiler / Interpreter</span>
+              <button onclick="copyToClipboard('npm -v && node -v && python3 --version')" class="text-slate-400 hover:text-white transition-colors text-xs">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+            <code class="block text-cyan-400 select-all"># npm -v <br># node -v <br># python3 --version</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- PENTING: PYTHON VENV & NODEJS TIPS -->
+      <section class="relative rounded-2xl overflow-hidden border border-amber-500/30 bg-gradient-to-br from-amber-500/5 to-amber-950/20 p-6 sm:p-8 backdrop-blur-md shadow-[0_8px_32px_0_rgba(245,158,11,0.1)]">
+        <div class="absolute top-0 right-0 p-8 text-amber-500/10 pointer-events-none text-7xl font-extrabold select-none">
+          NOTE
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center flex-shrink-0 text-amber-400">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div class="w-full">
+            <h3 class="text-lg font-bold text-amber-300">Catatan Penting Manajemen Lingkungan Kerja</h3>
+            <p class="text-slate-300 text-xs sm:text-sm mt-1 leading-relaxed">
+              Disarankan untuk selalu menggunakan Virtual Environment ketika sedang melakukan development proyek berbasis Python demi menjaga kekacauan global module.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+              <!-- Python Card -->
+              <div class="bg-black/30 border border-white/5 rounded-xl p-4">
+                <div class="flex items-center gap-2 text-emerald-400 font-semibold text-xs mb-2">
+                  <i class="fa-brands fa-python text-sm"></i> Project Python (Wajib VENV)
                 </div>
-                <button onclick="confirmDeleteProject()" id="btnDeleteProject" class="p-2.5 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 rounded-lg shrink-0 transition-colors hidden">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
+                <div class="space-y-3 font-mono text-xs">
+                  <div>
+                    <span class="text-[10px] text-slate-500 block">1. Buat venv:</span>
+                    <div class="flex justify-between items-center bg-black/20 p-1.5 rounded border border-white/5">
+                      <code class="text-slate-300 select-all">python3 -m venv nellvenv</code>
+                      <button onclick="copyToClipboard('python3 -m venv nellvenv')" class="text-slate-500 hover:text-white"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                  </div>
+                  <div>
+                    <span class="text-[10px] text-slate-500 block">2. Aktifkan venv:</span>
+                    <div class="flex justify-between items-center bg-black/20 p-1.5 rounded border border-white/5">
+                      <code class="text-slate-300 select-all">source nellvenv/bin/activate</code>
+                      <button onclick="copyToClipboard('source nellvenv/bin/activate')" class="text-slate-500 hover:text-white"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- NodeJS Card -->
+              <div class="bg-black/30 border border-white/5 rounded-xl p-4">
+                <div class="flex items-center gap-2 text-yellow-400 font-semibold text-xs mb-2">
+                  <i class="fa-brands fa-node-js text-sm"></i> Project NodeJS (Non-VENV)
+                </div>
+                <div class="space-y-3 font-mono text-xs">
+                  <div>
+                    <span class="text-[10px] text-slate-500 block">Info:</span>
+                    <p class="text-[11px] text-slate-400 font-sans leading-relaxed">
+                      Project NodeJS tidak memerlukan VENV. Jika Anda saat ini sedang berada di dalam VENV Python, silakan keluar terlebih dahulu.
+                    </p>
+                  </div>
+                  <div>
+                    <span class="text-[10px] text-slate-500 block">Keluar dari VENV:</span>
+                    <div class="flex justify-between items-center bg-black/20 p-1.5 rounded border border-white/5">
+                      <code class="text-slate-300 select-all">deactivate</code>
+                      <button onclick="copyToClipboard('deactivate')" class="text-slate-500 hover:text-white"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <!-- Detail List Command -->
-            <div id="commandsListContainer" class="space-y-3">
-                <!-- Dinamis dari JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- NEW: ABOUT ME SECTION (NELL) -->
+      <section class="relative rounded-2xl bg-gradient-to-r from-purple-900/20 to-indigo-900/20 border border-purple-500/20 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)]">
+        <div class="flex flex-col md:flex-row items-center gap-6">
+          <!-- Avatar / Logo Nell -->
+          <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 flex items-center justify-center text-white text-3xl font-black shadow-lg flex-shrink-0 ring-4 ring-purple-500/10">
+            N
+          </div>
+          <!-- Info Details -->
+          <div class="flex-1 text-center md:text-left">
+            <h3 class="text-xl font-bold text-white flex flex-col md:flex-row md:items-center gap-2 justify-center md:justify-start">
+              <span>About Me</span>
+              <span class="text-xs font-mono font-normal py-0.5 px-2.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">Nell (Creator)</span>
+            </h3>
+            <p class="text-slate-300 text-sm mt-2 leading-relaxed max-w-xl">
+              Halo, salam kenal! Gue <span class="text-purple-400 font-semibold">Nell</span>. Suka ngoprek server, environment Termux, Linux, dan berbagai project pemrograman lainnya. Panduan ini dibuat untuk mempermudah temen-temen semua memulai petualangan di CLI.
+            </p>
+            <div class="mt-4 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+              <!-- WhatsApp Contact Button -->
+              <a href="https://wa.me/62895400835519" target="_blank" class="px-5 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 hover:border-emerald-500/40 text-emerald-400 text-xs font-bold transition-all flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-sm"></i> Ada Pertanyaan? Hubungi WA Gue!
+              </a>
+              <!-- Instagram Link -->
+              <a href="https://www.instagram.com/tianshirrr_?igsh=MXF1NjVuOWswdm95Zg==" target="_blank" class="px-5 py-2.5 rounded-xl bg-pink-500/10 hover:bg-pink-500/20 border border-pink-500/20 hover:border-pink-500/40 text-pink-400 text-xs font-bold transition-all flex items-center justify-center gap-2">
+                <i class="fa-brands fa-instagram text-sm"></i> Instagram @tianshirrr_
+              </a>
             </div>
-        </section>
-
-        <!-- ================= TAB 3: CREATE / ADD VIEW ================= -->
-        <section id="view-create" class="p-4 space-y-5 hidden">
-            <div class="flex flex-col gap-1">
-                <h2 class="text-lg font-bold text-white">Tambah Data Baru</h2>
-                <p class="text-xs text-slate-300 font-normal">Tambahkan project baru atau step penginstalan ke dalam project.</p>
-            </div>
-
-            <!-- Form 1: Tambah Project -->
-            <div class="glass-card p-5 rounded-2xl space-y-3.5">
-                <div class="flex items-center gap-2 text-indigo-400">
-                    <i data-lucide="folder-plus" class="w-5 h-5"></i>
-                    <h3 class="text-sm font-bold text-slate-200">Buat Project Baru</h3>
-                </div>
-                <div>
-                    <label class="block text-[10px] font-semibold text-slate-400 mb-1.5 uppercase tracking-wide">Nama Project</label>
-                    <input type="text" id="newProjectName" placeholder="Contoh: Tools Termux, Bot Node" class="w-full bg-slate-950/60 border border-white/10 focus:border-indigo-500 text-sm text-slate-200 px-4 py-3 rounded-xl outline-none transition-all">
-                </div>
-                <button onclick="createNewProject()" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-semibold text-xs rounded-xl transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
-                    <span>Simpan Project Baru</span>
-                </button>
-            </div>
-
-            <!-- Form 2: Tambah Command -->
-            <div class="glass-card p-5 rounded-2xl space-y-3.5">
-                <div class="flex items-center gap-2 text-purple-400">
-                    <i data-lucide="file-code-2" class="w-5 h-5"></i>
-                    <h3 class="text-sm font-bold text-slate-200">Tambah Langkah Penginstalan</h3>
-                </div>
-
-                <div>
-                    <label class="block text-[10px] font-semibold text-slate-400 mb-1.5 uppercase tracking-wide">Pilih Target Project</label>
-                    <select id="targetProjectSelect" class="w-full bg-slate-950/80 border border-white/10 focus:border-indigo-500 text-sm text-slate-200 px-3 py-3 rounded-xl outline-none transition-all">
-                        <!-- Diisi otomatis -->
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-[10px] font-semibold text-slate-400 mb-1.5 uppercase tracking-wide">Nama Package / Judul Cara</label>
-                    <input type="text" id="newCommandTitle" placeholder="Contoh: Install Git, Setup Database" class="w-full bg-slate-950/60 border border-white/10 focus:border-indigo-500 text-sm text-slate-200 px-4 py-3 rounded-xl outline-none transition-all">
-                </div>
-
-                <div>
-                    <label class="block text-[10px] font-semibold text-slate-400 mb-1.5 uppercase tracking-wide">Command Terminal (pkg...)</label>
-                    <textarea id="newCommandString" rows="3" placeholder="Contoh: pkg install python -y" class="w-full bg-slate-950/60 border border-white/10 focus:border-indigo-500 text-sm text-slate-200 px-4 py-3 rounded-xl outline-none transition-all font-mono resize-none"></textarea>
-                </div>
-
-                <button onclick="addNewCommandStep()" class="w-full py-3 bg-gradient-to-r from-purple-600 to-violet-700 hover:from-purple-500 hover:to-violet-600 text-white font-semibold text-xs rounded-xl transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
-                    <i data-lucide="terminal" class="w-4 h-4"></i>
-                    <span>Tambahkan Langkah</span>
-                </button>
-            </div>
-        </section>
+          </div>
+        </div>
+      </section>
 
     </main>
 
-    <!-- FIXED PREMIUM BOTTOM NAVBAR -->
-    <nav class="fixed bottom-0 left-0 right-0 h-20 glass-nav flex items-center justify-around px-6 pb-2 z-30 shadow-2xl">
-        <!-- Tab 1: Projects -->
-        <button onclick="switchTab('projects')" id="tab-projects" class="flex flex-col items-center justify-center gap-1 text-indigo-400 transition-all duration-200 flex-1 py-2 cursor-pointer">
-            <i data-lucide="folder" class="w-5 h-5"></i>
-            <span class="text-[10px] font-medium tracking-wide">Projects</span>
-        </button>
+    <!-- Footer -->
+    <footer class="mt-16 text-center text-xs text-slate-500 border-t border-white/5 pt-8">
+      <p class="mb-2">Bahan ajar dibuat dengan cinta &copy; 2026. Semoga lancar kodingnya!</p>
+      <div class="flex justify-center gap-4 text-sm mt-3">
+        <a href="https://www.instagram.com/tianshirrr_?igsh=MXF1NjVuOWswdm95Zg==" target="_blank" class="text-slate-400 hover:text-purple-400 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/62895400835519" target="_blank" class="text-slate-400 hover:text-purple-400 transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" class="text-slate-400 hover:text-purple-400 transition-colors"><i class="fa-solid fa-book"></i></a>
+      </div>
+    </footer>
 
-        <!-- Tab 2: Install Center (Commands) -->
-        <button onclick="switchTab('commands')" id="tab-commands" class="flex flex-col items-center justify-center gap-1 text-slate-400 transition-all duration-200 flex-1 py-2 relative cursor-pointer">
-            <i data-lucide="terminal" class="w-5 h-5"></i>
-            <span class="text-[10px] font-medium tracking-wide">Install</span>
-            <!-- Badge count -->
-            <span id="activeStepCount" class="absolute top-1.5 right-6 w-4 h-4 bg-indigo-500 text-white text-[8px] font-bold rounded-full flex items-center justify-center scale-0 transition-transform">0</span>
-        </button>
+  </div>
 
-        <!-- Tab 3: Tambah / Create -->
-        <button onclick="switchTab('create')" id="tab-create" class="flex flex-col items-center justify-center gap-1 text-slate-400 transition-all duration-200 flex-1 py-2 cursor-pointer">
-            <i data-lucide="plus-circle" class="w-5 h-5"></i>
-            <span class="text-[10px] font-medium tracking-wide">Tambah</span>
-        </button>
-    </nav>
+  <!-- JavaScript Logika Salin Kode, Notifikasi, & Loading Screen -->
+  <script>
+    // Flag apakah tombol IG sudah diklik (opsional, tapi bagus untuk mengingatkan user)
+    let clickedFollow = false;
 
-    <!-- PREMIUM CUSTOM CONFIRMATION DIALOG (No Native Confirm) -->
-    <div id="confirmModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
-        <div class="bg-slate-900/90 border border-white/10 w-full max-w-[320px] rounded-2xl p-5 shadow-2xl scale-95 transition-transform duration-300">
-            <div class="w-12 h-12 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center mb-4">
-                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+    // Tunggu DOM selesai dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      // Simulasikan spinner selesai berputar setelah 1.2 detik lalu tampilkan konten gerbang sosmed
+      setTimeout(() => {
+        const spinner = document.getElementById('loader-spinner');
+        if (spinner) {
+          spinner.innerHTML = `
+            <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center shadow-lg animate-pulse text-white text-3xl">
+              <i class="fa-solid fa-code"></i>
             </div>
-            <h3 id="confirmTitle" class="text-sm font-bold text-white mb-1">Konfirmasi</h3>
-            <p id="confirmDesc" class="text-xs text-slate-400 leading-relaxed mb-6">Apakah Anda yakin ingin menghapus data ini? Tindakan ini tidak dapat dibatalkan.</p>
-            <div class="flex justify-end gap-2">
-                <button id="confirmCancelBtn" class="px-4 py-2.5 bg-slate-800 border border-white/5 text-slate-300 text-xs font-semibold rounded-xl transition-all cursor-pointer">
-                    Batal
-                </button>
-                <button id="confirmOkBtn" class="px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-xl transition-all cursor-pointer">
-                    Hapus
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- CUSTOM TOAST/ALERT POPUP -->
-    <div id="customToast" class="fixed bottom-24 left-1/2 -translate-x-1/2 px-4 py-2.5 bg-slate-900/95 backdrop-blur-md border border-indigo-500/30 text-indigo-300 text-xs font-semibold rounded-xl shadow-xl flex items-center gap-2 opacity-0 scale-95 pointer-events-none transition-all duration-300 z-50">
-        <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
-        <span id="toastMessage">Teks disalin!</span>
-    </div>
-
-    <!-- JAVASCRIPT LOGIC -->
-    <script>
-        // Database mockup & localstorage sync
-        let appData = JSON.parse(localStorage.getItem('installer_mobile_db')) || [
-            {
-                id: 'proj-1',
-                name: 'Setup Bot Termux',
-                commands: [
-                    { id: 'cmd-1', title: 'Update Package Linux', cmd: 'pkg update && pkg upgrade -y' },
-                    { id: 'cmd-2', title: 'Install Git & Python', cmd: 'pkg install git python -y' },
-                    { id: 'cmd-3', title: 'Clone Repository Bot', cmd: 'git clone https://github.com/developer/bot-termux.git' },
-                    { id: 'cmd-4', title: 'Mulai Menjalankan Bot', cmd: 'cd bot-termux && python main.py' }
-                ]
-            },
-            {
-                id: 'proj-2',
-                name: 'Web Dev Environment',
-                commands: [
-                    { id: 'cmd-5', title: 'Install Node JS Global', cmd: 'pkg install nodejs -y' },
-                    { id: 'cmd-6', title: 'Install Framework React', cmd: 'npm install -g create-react-app' }
-                ]
-            }
-        ];
-
-        let activeProjectId = null;
-        let confirmCallback = null;
-
-        // Custom Confirm Handling System
-        function showCustomConfirm(title, message, onConfirm) {
-            document.getElementById('confirmTitle').innerText = title;
-            document.getElementById('confirmDesc').innerText = message;
-            confirmCallback = onConfirm;
-            
-            const modal = document.getElementById('confirmModal');
-            modal.classList.remove('opacity-0', 'pointer-events-none');
-            modal.firstElementChild.classList.remove('scale-95');
+          `;
         }
+      }, 1200);
+    });
 
-        function closeCustomConfirm() {
-            const modal = document.getElementById('confirmModal');
-            modal.classList.add('opacity-0', 'pointer-events-none');
-            modal.firstElementChild.classList.add('scale-95');
-            confirmCallback = null;
+    function allowEnter() {
+      clickedFollow = true;
+      const btnEnter = document.getElementById('btn-enter');
+      if (btnEnter) {
+        btnEnter.innerHTML = `<span>Lanjut ke Tutorial</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>`;
+        btnEnter.className = "w-full py-3 px-4 bg-purple-600 hover:bg-purple-500 rounded-xl font-bold text-sm text-white shadow-lg transition-all flex items-center justify-center gap-2 hover:scale-[1.02]";
+      }
+    }
+
+    function exitLoader() {
+      // Efek transisi menutup loading screen
+      const loader = document.getElementById('loading-screen');
+      loader.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        loader.style.display = 'none';
+      }, 700);
+
+      // Munculkan welcome toast
+      setTimeout(() => {
+        showToast("Selamat belajar! Dipersembahkan oleh Nell.");
+      }, 1000);
+    }
+
+    function copyToClipboard(text) {
+      // Menggunakan fallback execCommand karena iFrame environment sering kali menolak navigator.clipboard
+      const dummyInput = document.createElement('textarea');
+      dummyInput.value = text;
+      document.body.appendChild(dummyInput);
+      dummyInput.select();
+      
+      try {
+        const success = document.execCommand('copy');
+        if (success) {
+          showToast(`Berhasil menyalin: "${text.substring(0, 30)}${text.length > 30 ? '...' : ''}"`);
+        } else {
+          showToast("Gagal menyalin perintah.", true);
         }
+      } catch (err) {
+        showToast("Error menyalin perintah.", true);
+      }
+      
+      document.body.removeChild(dummyInput);
+    }
 
-        // Set up custom confirm click events
-        document.getElementById('confirmCancelBtn').addEventListener('click', closeCustomConfirm);
-        document.getElementById('confirmOkBtn').addEventListener('click', () => {
-            if (confirmCallback) confirmCallback();
-            closeCustomConfirm();
-        });
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      
+      toastMsg.innerText = message;
+      
+      // Jika error, ganti visual
+      if (isError) {
+        toast.querySelector('div').className = "w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center border border-red-500/30";
+        toast.querySelector('i').className = "fa-solid fa-xmark text-red-400";
+      } else {
+        toast.querySelector('div').className = "w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30";
+        toast.querySelector('i').className = "fa-solid fa-check text-emerald-400";
+      }
 
-        // Sync local storage
-        function syncLocalStorage() {
-            localStorage.setItem('installer_mobile_db', JSON.stringify(appData));
-            updateSelectDropdown();
-        }
+      // Animasi masuk
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
 
-        // Tampilkan pesan toast estetik
-        function showToast(message, isError = false) {
-            const toast = document.getElementById('customToast');
-            const icon = toast.querySelector('i');
-            const text = document.getElementById('toastMessage');
-
-            text.innerText = message;
-            if(isError) {
-                toast.classList.add('border-red-500/30', 'text-red-400');
-                toast.classList.remove('border-indigo-500/30', 'text-indigo-300');
-                icon.setAttribute('data-lucide', 'alert-circle');
-                icon.classList.add('text-red-400');
-                icon.classList.remove('text-emerald-400');
-            } else {
-                toast.classList.remove('border-red-500/30', 'text-red-400');
-                toast.classList.add('border-indigo-500/30', 'text-indigo-300');
-                icon.setAttribute('data-lucide', 'check');
-                icon.classList.remove('text-red-400');
-                icon.classList.add('text-emerald-400');
-            }
-
-            lucide.createIcons();
-
-            toast.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
-            toast.classList.add('opacity-100', 'scale-100');
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
-                toast.classList.remove('opacity-100', 'scale-100');
-            }, 2500);
-        }
-
-        // Ganti Tab Halaman Aktif
-        function switchTab(targetTab) {
-            // Hide all pages
-            document.getElementById('view-projects').classList.add('hidden');
-            document.getElementById('view-commands').classList.add('hidden');
-            document.getElementById('view-create').classList.add('hidden');
-
-            // Reset Tab styling
-            document.getElementById('tab-projects').className = 'flex flex-col items-center justify-center gap-1 text-slate-400 transition-all duration-200 flex-1 py-2 cursor-pointer';
-            document.getElementById('tab-commands').className = 'flex flex-col items-center justify-center gap-1 text-slate-400 transition-all duration-200 flex-1 py-2 relative cursor-pointer';
-            document.getElementById('tab-create').className = 'flex flex-col items-center justify-center gap-1 text-slate-400 transition-all duration-200 flex-1 py-2 cursor-pointer';
-
-            // Show and set active
-            if (targetTab === 'projects') {
-                document.getElementById('view-projects').classList.remove('hidden');
-                document.getElementById('tab-projects').className = 'flex flex-col items-center justify-center gap-1 text-indigo-400 font-semibold transition-all duration-200 flex-1 py-2 scale-105 cursor-pointer';
-            } else if (targetTab === 'commands') {
-                document.getElementById('view-commands').classList.remove('hidden');
-                document.getElementById('tab-commands').className = 'flex flex-col items-center justify-center gap-1 text-indigo-400 font-semibold transition-all duration-200 flex-1 py-2 scale-105 relative cursor-pointer';
-            } else if (targetTab === 'create') {
-                document.getElementById('view-create').classList.remove('hidden');
-                document.getElementById('tab-create').className = 'flex flex-col items-center justify-center gap-1 text-indigo-400 font-semibold transition-all duration-200 flex-1 py-2 scale-105 cursor-pointer';
-            }
-
-            // Scroll to top of panel
-            document.querySelector('main').scrollTop = 0;
-            lucide.createIcons();
-        }
-
-        // Render List Project (Tab 1)
-        function renderProjectsList() {
-            const container = document.getElementById('projectListContainer');
-            const searchVal = document.getElementById('searchBar').value.toLowerCase();
-            container.innerHTML = '';
-
-            const filtered = appData.filter(p => p.name.toLowerCase().includes(searchVal));
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-10 glass-card rounded-2xl p-4">
-                        <i data-lucide="alert-circle" class="w-8 h-8 text-slate-400 mx-auto mb-2"></i>
-                        <p class="text-xs text-slate-300 font-semibold">Proyek tidak ditemukan</p>
-                    </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
-
-            filtered.forEach(proj => {
-                const isSelected = proj.id === activeProjectId;
-                const card = document.createElement('div');
-                card.className = `p-4 rounded-xl border transition-all cursor-pointer flex items-center justify-between group active:scale-[0.98] ${
-                    isSelected 
-                    ? 'bg-indigo-950/60 border-indigo-500/80 shadow-lg shadow-indigo-950/60' 
-                    : 'glass-card hover:bg-slate-900/60'
-                }`;
-                card.setAttribute('onclick', `selectProject('${proj.id}')`);
-
-                card.innerHTML = `
-                    <div class="flex items-center gap-3.5 truncate">
-                        <div class="p-2.5 rounded-lg ${isSelected ? 'bg-indigo-500/20 text-indigo-400' : 'bg-slate-950/80 text-slate-400'}">
-                            <i data-lucide="folder" class="w-4 h-4"></i>
-                        </div>
-                        <div class="truncate">
-                            <h4 class="text-sm font-semibold text-slate-200 truncate">${proj.name}</h4>
-                            <p class="text-[10px] text-indigo-300 mt-0.5">${proj.commands.length} Cara Penginstalan</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        ${isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span>' : ''}
-                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-slate-300"></i>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-
-            lucide.createIcons();
-        }
-
-        // Select Project Action
-        function selectProject(id) {
-            activeProjectId = id;
-            const project = appData.find(p => p.id === id);
-            
-            if (project) {
-                document.getElementById('activeProjectTitle').innerText = project.name;
-                document.getElementById('btnDeleteProject').classList.remove('hidden');
-                
-                // Update Badge Count di Bottom Nav
-                const stepCountBadge = document.getElementById('activeStepCount');
-                stepCountBadge.innerText = project.commands.length;
-                if(project.commands.length > 0) {
-                    stepCountBadge.classList.remove('scale-0');
-                    stepCountBadge.classList.add('scale-100');
-                } else {
-                    stepCountBadge.classList.remove('scale-100');
-                    stepCountBadge.classList.add('scale-0');
-                }
-
-                renderCommandsList(project.commands);
-                renderProjectsList(); // Refresh active status in UI
-                
-                // Switch view ke halaman install
-                switchTab('commands');
-                showToast(`Project "${project.name}" Terpilih`);
-            }
-        }
-
-        // Render Commands List (Tab 2)
-        function renderCommandsList(commands) {
-            const container = document.getElementById('commandsListContainer');
-            container.innerHTML = '';
-
-            if (!activeProjectId) {
-                container.innerHTML = `
-                    <div class="text-center py-16 glass-card rounded-2xl p-6">
-                        <div class="w-12 h-12 rounded-full bg-slate-950/85 flex items-center justify-center text-slate-400 mx-auto mb-3 border border-white/10">
-                            <i data-lucide="folder-open" class="w-6 h-6"></i>
-                        </div>
-                        <h4 class="text-xs font-semibold text-slate-200">Belum ada project yang dipilih</h4>
-                        <p class="text-[10px] text-slate-400 mt-1 max-w-[200px] mx-auto">Silakan pilih project di tab "Projects" terlebih dahulu.</p>
-                        <button onclick="switchTab('projects')" class="mt-4 px-3.5 py-2 bg-indigo-600 text-[10px] font-bold rounded-lg text-white cursor-pointer hover:bg-indigo-500 active:scale-95 transition-transform">Lihat Project</button>
-                    </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
-
-            if (commands.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-16 glass-card rounded-2xl p-6">
-                        <div class="w-12 h-12 rounded-full bg-slate-950/85 flex items-center justify-center text-slate-400 mx-auto mb-3 border border-white/10">
-                            <i data-lucide="terminal" class="w-6 h-6"></i>
-                        </div>
-                        <h4 class="text-xs font-semibold text-slate-200">Belum ada command penginstalan</h4>
-                        <p class="text-[10px] text-slate-400 mt-1 max-w-[200px] mx-auto">Tambahkan instruksi penginstalan di tab "Tambah".</p>
-                        <button onclick="switchTab('create')" class="mt-4 px-3.5 py-2 bg-indigo-600 text-[10px] font-bold rounded-lg text-white cursor-pointer hover:bg-indigo-500 active:scale-95 transition-transform">Tambah Command</button>
-                    </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
-
-            commands.forEach((step, idx) => {
-                const card = document.createElement('div');
-                card.className = "p-4 glass-card rounded-xl space-y-2.5 relative group";
-
-                card.innerHTML = `
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 h-5 flex items-center justify-center bg-indigo-500/20 text-indigo-400 rounded-md font-mono text-[10px] font-bold border border-indigo-500/30">${idx + 1}</span>
-                            <span class="text-xs font-semibold text-slate-200 truncate max-w-[190px]">${step.title}</span>
-                        </div>
-                        <button onclick="confirmDeleteCommand('${step.id}')" class="p-1.5 hover:bg-red-500/10 text-slate-400 hover:text-red-400 rounded-md transition-all cursor-pointer">
-                            <i data-lucide="trash" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-
-                    <!-- Command Box Touch Friendly -->
-                    <div class="relative bg-slate-950/90 border border-white/5 rounded-xl flex items-center pl-3.5 pr-12 py-3 shadow-inner active:scale-[0.99] transition-transform">
-                        <code class="text-[11px] font-mono text-indigo-300 truncate w-full tracking-wide select-all">${step.cmd}</code>
-                        <button onclick="triggerCopy('${btoa(step.cmd)}', this)" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center bg-slate-900 hover:bg-slate-800 border border-white/10 text-slate-400 hover:text-white rounded-lg transition-all cursor-pointer">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-
-            lucide.createIcons();
-        }
-
-        // Copy Clipboard Handlers (Mobile-optimized fallback)
-        function triggerCopy(base64Cmd, btnElement) {
-            const rawCmd = atob(base64Cmd);
-            
-            // Standard Clipboard copy
-            navigator.clipboard.writeText(rawCmd).then(() => {
-                showToast("Berhasil menyalin command!");
-                
-                // Visual Button Feedback
-                const originalContent = btnElement.innerHTML;
-                btnElement.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400 animate-pulse"></i>`;
-                btnElement.classList.add('border-emerald-500/30', 'bg-emerald-950/20');
-                lucide.createIcons();
-
-                setTimeout(() => {
-                    btnElement.innerHTML = originalContent;
-                    btnElement.classList.remove('border-emerald-500/30', 'bg-emerald-950/20');
-                    lucide.createIcons();
-                }, 1800);
-            }).catch(err => {
-                // Fallback copying
-                const tempInput = document.createElement('input');
-                tempInput.value = rawCmd;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
-                showToast("Berhasil disalin (fallback)!");
-            });
-        }
-
-        // Create New Project Action
-        function createNewProject() {
-            const input = document.getElementById('newProjectName');
-            const name = input.value.trim();
-
-            if (!name) {
-                showToast("Nama project wajib diisi!", true);
-                return;
-            }
-
-            const newProj = {
-                id: 'proj-' + Date.now(),
-                name: name,
-                commands: []
-            };
-
-            appData.push(newProj);
-            syncLocalStorage();
-            input.value = '';
-
-            renderProjectsList();
-            selectProject(newProj.id);
-            showToast(`Project "${name}" dibuat!`);
-        }
-
-        // Add Command Step to Selected Project
-        function addNewCommandStep() {
-            const targetId = document.getElementById('targetProjectSelect').value;
-            const titleInput = document.getElementById('newCommandTitle');
-            const cmdInput = document.getElementById('newCommandString');
-
-            const title = titleInput.value.trim();
-            const cmd = cmdInput.value.trim();
-
-            if (!targetId) {
-                showToast("Pilih target project dahulu!", true);
-                return;
-            }
-            if (!title || !cmd) {
-                showToast("Lengkapi semua kolom formulir!", true);
-                return;
-            }
-
-            const pIdx = appData.findIndex(p => p.id === targetId);
-            if (pIdx !== -1) {
-                appData[pIdx].commands.push({
-                    id: 'cmd-' + Date.now(),
-                    title: title,
-                    cmd: cmd
-                });
-
-                syncLocalStorage();
-
-                // Reset Inputs
-                titleInput.value = '';
-                cmdInput.value = '';
-
-                // Switch back to details view
-                selectProject(targetId);
-                showToast("Langkah instalasi ditambahkan!");
-            }
-        }
-
-        // Update target dropdown list in tab-3
-        function updateSelectDropdown() {
-            const select = document.getElementById('targetProjectSelect');
-            select.innerHTML = '';
-
-            if (appData.length === 0) {
-                select.innerHTML = `<option value="">-- Buat project dahulu --</option>`;
-                return;
-            }
-
-            appData.forEach(p => {
-                const opt = document.createElement('option');
-                opt.value = p.id;
-                opt.innerText = p.name;
-                if (p.id === activeProjectId) {
-                    opt.selected = true;
-                }
-                select.appendChild(opt);
-            });
-        }
-
-        // Trigger Premium Custom Confirm to Delete Project
-        function confirmDeleteProject() {
-            if (!activeProjectId) return;
-            const proj = appData.find(p => p.id === activeProjectId);
-            if (!proj) return;
-
-            showCustomConfirm(
-                "Hapus Project", 
-                `Apakah Anda yakin ingin menghapus seluruh project "${proj.name}" beserta semua kodenya secara permanen?`,
-                () => {
-                    appData = appData.filter(p => p.id !== activeProjectId);
-                    activeProjectId = null;
-                    syncLocalStorage();
-
-                    // UI Reset
-                    document.getElementById('activeProjectTitle').innerText = 'Silakan Pilih Project';
-                    document.getElementById('btnDeleteProject').classList.add('hidden');
-                    document.getElementById('activeStepCount').classList.add('scale-0');
-
-                    renderProjectsList();
-                    renderCommandsList([]);
-                    switchTab('projects');
-                    showToast("Project berhasil dihapus!");
-                }
-            );
-        }
-
-        // Trigger Premium Custom Confirm to Delete Step Command
-        function confirmDeleteCommand(cmdId) {
-            const pIdx = appData.findIndex(p => p.id === activeProjectId);
-            if (pIdx === -1) return;
-
-            showCustomConfirm(
-                "Hapus Langkah", 
-                "Apakah Anda yakin ingin menghapus langkah instalasi ini?", 
-                () => {
-                    appData[pIdx].commands = appData[pIdx].commands.filter(c => c.id !== cmdId);
-                    syncLocalStorage();
-                    selectProject(activeProjectId);
-                    showToast("Langkah berhasil dihapus!");
-                }
-            );
-        }
-
-        // Initialize App on DOM Ready
-        window.addEventListener('DOMContentLoaded', () => {
-            renderProjectsList();
-            renderCommandsList([]);
-            updateSelectDropdown();
-            lucide.createIcons();
-        });
-    </script>
+      // Animasi keluar setelah 3 detik
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    }
+  </script>
 </body>
-</html>
-
-
+    </html>
